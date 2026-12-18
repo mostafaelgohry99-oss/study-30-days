@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#040712">
+<title>جدول لمّ المنهج - تحدّي 30 يوم</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:radial-gradient(circle at 15% 0%,#0b2f7a 0,#040712 55%,#000 100%);--card:linear-gradient(160deg,#0a1530,#02040a);--ink:#7fd1ff;--hd:linear-gradient(135deg,#061a45,#1763ff 55%,#061a45);--bd:#2f8cff;--row:rgba(47,140,255,.12);--sub:#fff;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg) fixed;min-height:100vh;color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.wrap{max-width:900px;margin:0 auto;padding:12px}
+.top,.foot{border:2px solid var(--bd);border-radius:26px;background:var(--hd);box-shadow:0 0 22px rgba(47,140,255,.55),inset 0 0 18px rgba(47,140,255,.25);padding:14px 20px;position:relative;text-align:center}
+.top h1{margin:0;font-size:36px;color:#fff;text-shadow:0 0 10px #2f8cff,0 0 28px #1763ff}.top h2{margin:4px 0;font-size:22px}
+.top .en{font-size:13px;letter-spacing:1px;font-weight:700}
+.top .nm{position:absolute;left:18px;top:12px;font-size:17px;font-weight:700;text-align:left;direction:ltr;outline:none;max-width:35%}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.day{border:2px solid var(--bd);border-radius:20px;background:var(--card);overflow:hidden;box-shadow:0 0 16px rgba(47,140,255,.4);transition:transform .2s,box-shadow .2s;animation:in .6s backwards}
+.day:hover{transform:translateY(-3px);box-shadow:0 0 28px rgba(47,140,255,.85)}
+.day h3{margin:0;padding:8px 14px;background:var(--hd);font-size:21px;border-bottom:2px solid var(--bd);color:#fff;text-shadow:0 0 8px #2f8cff;position:relative;overflow:hidden}
+.day h3::after{content:"";position:absolute;top:0;left:-100%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);animation:sw 3.5s ease-in-out infinite}
+.it{display:flex;align-items:center;gap:8px;margin:6px;padding:10px 12px;background:var(--row);border:1px solid rgba(47,140,255,.5);border-radius:10px;font-size:16px;line-height:1.5;font-weight:700;color:var(--sub);cursor:pointer}
+.it:hover{background:rgba(47,140,255,.28)}.it input{width:22px;height:22px;accent-color:var(--bd);flex:none}.it input:checked{animation:pop .35s}.it.done span{text-decoration:line-through;opacity:.55}
+.day.full{border-color:#fff;box-shadow:0 0 34px #2f8cff,inset 0 0 20px rgba(47,140,255,.4)}.day.full h3::before{content:"✓ "}
+.foot{text-align:right;min-height:120px;font-weight:700;font-size:17px}.foot p{margin:6px 0}.foot .y{position:absolute;left:20px;top:14px;direction:ltr}
+.bar{height:8px;background:#061a45;border-radius:8px;margin:10px 0 0;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--bd);box-shadow:0 0 12px #2f8cff;transition:width .3s}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 80% 90%,rgba(23,99,255,.4),transparent 45%),radial-gradient(circle at 10% 20%,rgba(47,140,255,.35),transparent 40%);animation:drift 9s ease-in-out infinite alternate}
+.vc{margin-top:10px;font-weight:700;font-size:16px;color:#fff;text-shadow:0 0 8px #2f8cff}.vl{margin-top:6px;font-size:15px;color:#cfe8ff;font-weight:600;line-height:1.8}
+.tg{margin-top:8px;padding:9px 18px;border-radius:12px;border:1px solid var(--bd);background:#0d2a66;color:#fff;font:700 15px sans-serif;cursor:pointer;box-shadow:0 0 12px #2f8cff}
+#lock{position:fixed;inset:0;z-index:100;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:24px;font-weight:700}#lock[hidden]{display:none}
+#gate,#adm{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+#gate[hidden],#adm[hidden],#al[hidden],#ad[hidden]{display:none}
+.bx{background:var(--card);border:2px solid var(--bd);border-radius:22px;padding:24px;width:min(380px,100%);text-align:center;box-shadow:0 0 30px #2f8cff;color:#fff}
+.bx.w{width:min(900px,100%)}.bx h2{margin:0 0 10px;text-shadow:0 0 10px #2f8cff}
+.bx input,.bx select{display:block;width:100%;margin:8px 0;padding:12px;border-radius:12px;border:1px solid var(--bd);background:#050a18;color:#fff;font-size:16px}
+.bx button{padding:10px 20px;border-radius:12px;border:1px solid var(--bd);background:#1763ff;color:#fff;font-weight:700;font-size:16px;cursor:pointer;margin:4px}
+.rw{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.rw select{width:auto;flex:1}
+.tw{overflow-x:auto;margin-top:10px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid rgba(47,140,255,.5);padding:6px 8px;white-space:nowrap}th{background:#12296b}
+#aerr,#gerr{color:#ff8a8a;min-height:1.2em}#rg[hidden],#lg[hidden]{display:none}
+#setup{position:fixed;z-index:300;inset:auto 12px 12px;background:#29200b;border:1px solid #d6a542;color:#ffe9ac;border-radius:12px;padding:12px 16px;text-align:center;font-size:14px}
+#setup[hidden]{display:none}
+@keyframes drift{to{transform:scale(1.3) translate(3%,-3%)}}@keyframes in{from{opacity:0;transform:translateY(26px) scale(.94)}}@keyframes sw{to{left:150%}}@keyframes pop{50%{transform:scale(1.7) rotate(12deg)}}
+.top h1{background:linear-gradient(90deg,#fff,#5cb8ff,#fff,#2f8cff,#fff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 10px #2f8cff);animation:sh 4s linear infinite}
+@keyframes sh{to{background-position:-300% 0}}.top{animation:pl 3s ease-in-out infinite alternate}@keyframes pl{to{box-shadow:0 0 40px rgba(47,140,255,.95),inset 0 0 26px rgba(47,140,255,.45)}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.top .nm{position:static;max-width:none;margin-bottom:6px}}
+@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.grid{gap:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="nm" id="nm">𝑴𝑶𝑺𝑻𝑨𝑭𝑨 𝑬𝑳𝑮𝑶𝑯𝑨𝑹𝒀</div>
+    <h1>جدول لمّ المنهج</h1><h2>(تانية بكالوريا)</h2>
+    <div class="en">30 DAY STUDY CHALLENGE</div>
+    <div style="font-size:13px;margin-top:4px">من اليوم الأول إلى اليوم الثلاثين</div>
+    <div class="bar" role="progressbar" aria-label="إنجاز الجدول" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bar"></i></div>
+  </header>
+  <main>
+    <div class="grid" id="g" aria-label="خطة الثلاثين يومًا"></div>
+    <footer class="foot"><span class="y">YOU CAN DO IT!</span>
+      <p>هدفنا: نخلّص المنهج خطوة بخطوة ونثبت كل درس بالحل</p>
+      <p>اعمل علامة صح في المربع بعد إنجاز المهمة</p>
+      <p style="text-align:center"><span id="nm2">𝑴𝑶𝑺𝑻𝑨𝑭𝑨 𝑬𝑳𝑮𝑶𝑯𝑨𝑹𝒀</span> — 30 يوم إنجاز</p>
+      <div class="vc" id="progress"></div>
+    </footer>
+  </main>
+</div>
+<div id="lock" hidden>الصفحة مقفولة حاليًا 🔒</div>
+<div id="gate" hidden><section class="bx" aria-labelledby="gate-title"><h2 id="gate-title">أهلًا بيك 👋</h2>
+  <div class="rw"><button id="t1" type="button">حساب جديد</button><button id="t2" type="button">عندي حساب</button></div>
+  <div id="rg">
+    <input id="gn" placeholder="الاسم ثلاثي" maxlength="60" autocomplete="name">
+    <input id="gp" type="tel" inputmode="numeric" maxlength="11" placeholder="رقم الموبايل" dir="ltr" autocomplete="tel">
+    <select id="gt"><option value="">المسار</option><option>الطب والعلوم الحياتية</option><option>الهندسة وعلوم الحاسب</option><option>الأعمال</option><option>الآداب والفنون</option><option>أخرى</option></select>
+    <input id="gsub" placeholder="المادة التخصصية" maxlength="40">
+    <input id="gpw" type="password" placeholder="كلمة المرور" dir="ltr" autocomplete="new-password">
+    <input id="gpw2" type="password" placeholder="تأكيد كلمة المرور" dir="ltr" autocomplete="new-password">
+    <button id="gb" type="button">تسجيل ودخول</button>
+  </div>
+  <div id="lg" hidden><input id="lp" type="tel" inputmode="numeric" maxlength="11" placeholder="رقم الموبايل" dir="ltr" autocomplete="tel"><input id="lpw" type="password" placeholder="كلمة المرور" dir="ltr" autocomplete="current-password"><button id="lb" type="button">دخول</button></div>
+  <p id="gerr" role="alert"></p><small style="opacity:.7">بيانات التسجيل تظهر لصاحب الموقع فقط.</small>
+</section></div>
+<div id="adm" hidden><section class="bx w"><h2>لوحة التحكم 🔐</h2>
+  <div id="al"><input id="ae" type="email" placeholder="إيميل حساب الإدارة" dir="ltr" autocomplete="username"><input id="ap" type="password" placeholder="كلمة السر" dir="ltr" autocomplete="current-password"><button id="ab" type="button">دخول</button><p id="aerr" role="alert"></p></div>
+  <div id="ad" hidden><p id="as"></p><div class="rw"><select id="af" aria-label="تصفية حسب المتصفح"><option value="">كل المتصفحات</option><option>Chrome</option><option>Safari</option><option>Firefox</option><option>Edge</option><option>Opera</option></select><button id="at" type="button"></button><button id="ao" type="button">خروج</button></div>
+    <div class="tw"><table><thead><tr><th>الاسم</th><th>الموبايل</th><th>المسار</th><th>المادة</th><th>الجهاز</th><th>المتصفح</th><th>جاي منين</th><th>المرات</th><th>أول دخول</th><th>آخر دخول</th></tr></thead><tbody id="atb"></tbody></table></div>
+  </div>
+</section></div>
+<div id="setup" role="status" hidden></div>
+<script>
+"use strict";
+const D=[
+["تاريخ: الوحدة الأولى - درس 1","إنجليزي: Unit 1 - L1 + L2","عربي: النص المعلوماتي 1 + 2"],
+["برمجة: الوحدة الأولى - درس 1","إنجليزي: Unit 1 - L3 + L4"],
+["تاريخ: الوحدة الأولى - درس 2","عربي: حكايات غريب + عودة روح"],
+["برمجة: الوحدة الأولى - درس 2","إنجليزي: Unit 1 - Grammar"],
+["تاريخ: الوحدة الأولى - درس 3","عربي: النحو القديم - الجزء الأول"],
+["برمجة: الوحدة الأولى - درس 3","إنجليزي: Unit 2 - L1 + L2"],
+["تاريخ: الوحدة الأولى - درس 4","عربي: النص الشعري 1 + 2"],
+["برمجة: مراجعة الوحدة الأولى"],
+["تاريخ: مراجعة الوحدة الأولى","إنجليزي: Unit 2 - L3 + L4"],
+["عربي: الأسماء الخمسة + الممنوع من الصرف","إنجليزي: Unit 2 - Grammar"],
+["تاريخ: الوحدة الثانية - درس 1","برمجة: الوحدة الثانية - درس 1","قصة: The Lost World: Chapter 1 + 2"],
+["تاريخ: الوحدة الثانية - درس 2","عربي: النص المعلوماتي 2 + 3"],
+["برمجة: الوحدة الثانية - درس 2","إنجليزي: Unit 3 - L1 + L2"],
+["تاريخ: الوحدة الثانية - درس 3","عربي: كفاح طبية + الأرض"],
+["برمجة: الوحدة الثانية - درس 3","إنجليزي: Unit 3 - L3 + L4"],
+["تاريخ: الوحدة الثانية - درس 4","عربي: النحو القديم - الجزء الثاني"],
+["تاريخ: مراجعة الوحدة الثانية","إنجليزي: Unit 3 - Grammar"],
+["برمجة: مراجعة الوحدة الثانية","عربي: النص الشعري 2 + 3"],
+["برمجة: الوحدة الثالثة - درس 1","إنجليزي: Unit 4 - L1 + L2"],
+["تاريخ: الوحدة الثالثة - درس 1","عربي: النعت + البدل"],
+["برمجة: الوحدة الثالثة - درس 2","إنجليزي: Unit 4 - L3 + L4","عربي: البلاغة"],
+["تاريخ: الوحدة الثالثة - درس 2","عربي: النص الشعري 1 + 2"],
+["برمجة: الوحدة الثالثة - درس 3","إنجليزي: Unit 4 - Grammar"],
+["تاريخ: الوحدة الثالثة - درس 3","عربي: العطف"],
+["برمجة: مراجعة الوحدة الثالثة","إنجليزي: Unit 5 - L1 + L2"],
+["تاريخ: الوحدة الثالثة - درس 4","عربي: النص الشعري 2 + 3"],
+["تاريخ: مراجعة الوحدة الثالثة","إنجليزي: Unit 5 - L3 + L4"],
+["برمجة: الوحدة الرابعة - درس 1","إنجليزي: Unit 5 - Grammar"],
+["برمجة: الوحدة الرابعة - درس 2","قصة: The Lost World: Chapter 3 + 4 + 5","عربي: يا أخي الإنسان + الشمس والليل"],
+["برمجة: الوحدة الرابعة - درس 3","عربي: مراجعة العربي الشاملة"]
+];
+const g=document.getElementById("g"),bar=document.getElementById("bar"),$=id=>document.getElementById(id);
+let S={};try{S=JSON.parse(localStorage.getItem("s30")||"{}")||{}}catch{}
+function save(){try{localStorage.setItem("s30",JSON.stringify(S))}catch{notice("تعذر حفظ التقدم محليًا.")}}
+function notice(text){$("setup").textContent=text;$("setup").hidden=false}
+function full(card){card.classList.toggle("full",[...card.querySelectorAll('input[type="checkbox"]')].every(x=>x.checked))}
+function prog(){
+  const total=D.reduce((n,items)=>n+items.length,0),done=Object.values(S).filter(Boolean).length,pct=total?Math.round(done/total*100):0;
+  bar.style.width=pct+"%";document.querySelector(".bar").setAttribute("aria-valuenow",pct);
+  $("progress").textContent=`أنجزت ${done} من ${total} مهمة (${pct}٪)`;
+}
+function burst(el){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+  for(let i=0;i<12;i++){
+    const p=document.createElement("i");p.style.cssText=`position:fixed;left:${x}px;top:${y}px;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:99;background:${i%2?"#fff":"#2f8cff"};box-shadow:0 0 8px #2f8cff`;document.body.append(p);
+    const a=Math.random()*6.28,d=35+Math.random()*45;p.animate([{transform:"translate(0,0)",opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(.2)`,opacity:0}],{duration:650,easing:"ease-out"}).onfinish=()=>p.remove();
+  }
+}
+D.forEach((items,i)=>{
+  const card=document.createElement("article");card.className="day";
+  const title=document.createElement("h3");title.textContent=`اليوم ${i+1}`;card.append(title);
+  items.forEach((task,j)=>{
+    const key=`${i}-${j}`,label=document.createElement("label");label.className="it"+(S[key]?" done":"");
+    const check=document.createElement("input");check.type="checkbox";check.checked=!!S[key];check.setAttribute("aria-label",task);
+    check.addEventListener("change",()=>{S[key]=check.checked;label.classList.toggle("done",check.checked);if(check.checked)burst(check);full(card);save();prog()});
+    const text=document.createElement("span");text.textContent=task;label.append(check,text);card.append(label);
+  });
+  card.style.animationDelay=`${i*.05}s`;full(card);g.append(card);
+});
+prog();
+const nm=$("nm"),n2=$("nm2");
+try{const saved=localStorage.getItem("n31");if(saved){nm.textContent=saved;n2.textContent=saved}}catch{}
+nm.addEventListener("input",()=>{n2.textContent=nm.textContent;try{localStorage.setItem("n31",nm.textContent)}catch{}});
+(() => {
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const canvas=document.createElement("canvas");canvas.setAttribute("aria-hidden","true");canvas.style.cssText="position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none";document.body.prepend(canvas);
+  const ctx=canvas.getContext("2d");if(!ctx)return;
+  let w,h;const particles=[];
+  function resize(){w=canvas.width=innerWidth;h=canvas.height=innerHeight}
+  resize();addEventListener("resize",resize,{passive:true});
+  for(let i=0;i<60;i++)particles.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+.5,v:Math.random()*.4+.1,t:Math.random()*6});
+  function frame(){ctx.clearRect(0,0,w,h);for(const p of particles){p.y-=p.v;p.t+=.03;if(p.y< -5){p.y=h+5;p.x=Math.random()*w}ctx.globalAlpha=.4+.4*Math.sin(p.t);ctx.fillStyle="#7fd1ff";ctx.shadowColor="#2f8cff";ctx.shadowBlur=10;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.28);ctx.fill()}requestAnimationFrame(frame)}
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+window.STUDY_FIREBASE_CONFIG={apiKey:"PASTE_API_KEY",authDomain:"PASTE_AUTH_DOMAIN",projectId:"PASTE_PROJECT_ID",appId:"PASTE_APP_ID"};
+if(!Object.values(window.STUDY_FIREBASE_CONFIG).every(v=>v&&!v.startsWith("PASTE"))){
+  document.getElementById("gate").hidden=false;
+  document.getElementById("rg").hidden=true;
+  document.getElementById("lg").hidden=true;
+  document.getElementById("t1").hidden=true;
+  document.getElementById("t2").hidden=true;
+  document.getElementById("gerr").textContent="التسجيل غير متاح بعد: يلزم ربط الموقع بمشروع Firebase.";
+  document.getElementById("setup").textContent="للتشغيل الفعلي: أضف إعدادات Firebase، واضبط قواعد Firestore وصلاحية الإدارة قبل نشر الرابط.";
+  document.getElementById("setup").hidden=false;
+}
+</script>
+<script type="module">
+const cfg=window.STUDY_FIREBASE_CONFIG;
+const configured=Object.values(cfg).every(v=>v&&!v.startsWith("PASTE"));
+const $=id=>document.getElementById(id),domain="@mostafa-study.app";
+if(!configured){
+  if(location.hash==="#admin")$("adm").hidden=false;
+  $("gate").hidden=false;
+  $("rg").hidden=true;$("lg").hidden=true;
+  $("gerr").textContent="التسجيل غير متاح بعد: يلزم ربط الموقع بمشروع Firebase.";
+  $("t1").hidden=true;$("t2").hidden=true;
+  $("setup").textContent="للتشغيل الفعلي: أضف إعدادات Firebase، واضبط قواعد Firestore وصلاحية الإدارة قبل نشر الرابط.";
+  $("setup").hidden=false;
+}else{
+ try{
+  const [appSdk,firestoreSdk,authSdk]=await Promise.all([
+    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"),
+    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")
+  ]);
+  const {initializeApp}=appSdk;
+  const {getFirestore,doc,getDoc,setDoc,addDoc,onSnapshot,collection,query,orderBy,limit,serverTimestamp}=firestoreSdk;
+  const {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,getIdTokenResult}=authSdk;
+  const app=initializeApp(cfg),db=getFirestore(app),auth=getAuth(app);
+  let isAdmin=false,isOpen=true,busy=false,visits=[],users={},unsubs=[],recordedUid=null,recordingUid=null;
+  const isPhoneEmail=u=>!!u?.email?.endsWith(domain);
+  const ua=navigator.userAgent;
+  let referrer="";
+  try{referrer=document.referrer?new URL(document.referrer).hostname:""}catch{}
+  const visitInfo={device:/Mobi|Android|iPhone/i.test(ua)?"موبايل":"كمبيوتر",browser:/Edg/i.test(ua)?"Edge":/OPR/i.test(ua)?"Opera":/Chrome/i.test(ua)?"Chrome":/Firefox/i.test(ua)?"Firefox":/Safari/i.test(ua)?"Safari":"متصفح",referrer};
+  const accessRef=doc(db,"settings","access");
+  function renderLock(){$("lock").hidden=isOpen||isAdmin}
+  onSnapshot(accessRef,snap=>{isOpen=!snap.exists()||snap.data().open!==false;renderLock();if(window.renderAdminButton)window.renderAdminButton()},()=>notice("تعذر قراءة إعدادات إتاحة الصفحة."));
+  if(location.hash==="#admin")$("adm").hidden=false;
+  $("ab").addEventListener("click",async()=>{
+    $("aerr").textContent="";
+    try{await signInWithEmailAndPassword(auth,$("ae").value.trim(),$("ap").value)}
+    catch{$("aerr").textContent="تعذر تسجيل الدخول. تحقق من بيانات الإدارة."}
+  });
+  $("ao").addEventListener("click",()=>signOut(auth));
+  function adminButton(){$("at").textContent=isOpen?"🔒 قفل الصفحة عن الزوار":"🔓 فتح الصفحة للزوار"}
+  window.renderAdminButton=adminButton;
+  $("at").addEventListener("click",async()=>{
+    try{await setDoc(accessRef,{open:!isOpen})}
+    catch{notice("تعذر تغيير حالة الصفحة. تحقق من صلاحيات الإدارة.")}
+  });
+  $("af").addEventListener("change",renderRows);
+  function renderRows(){
+    const filter=$("af").value,byVisitor={};
+    visits.forEach(v=>{
+      const row=byVisitor[v.uid]||(byVisitor[v.uid]={uid:v.uid,name:v.name,device:v.device,browser:v.browser,referrer:v.referrer,count:0,first:v.time,last:v.time});
+      row.count++;if(v.time<row.first)row.first=v.time;
+      if(v.time>row.last){row.last=v.time;row.device=v.device;row.browser=v.browser;row.referrer=v.referrer}
+    });
+    const list=Object.values(byVisitor).filter(v=>!filter||v.browser===filter).sort((a,b)=>b.last-a.last),body=$("atb");body.replaceChildren();
+    const format=t=>t?new Date(t).toLocaleString("ar-EG"):"-";
+    list.forEach(v=>{
+      const user=users[v.uid]||{},tr=document.createElement("tr");
+      [user.name||v.name,user.phone||"-",user.track||"-",user.subject||"-",v.device,v.browser,v.referrer||"مباشر",v.count,format(v.first),format(v.last)].forEach(value=>{const td=document.createElement("td");td.textContent=String(value);tr.append(td)});
+      body.append(tr);
+    });
+    $("as").textContent=`عدد الزوار: ${list.length} · إجمالي الزيارات: ${list.reduce((sum,v)=>sum+v.count,0)}`;
+  }
+  onAuthStateChanged(auth,async user=>{
+    if(busy)return;
+    unsubs.forEach(unsub=>unsub());unsubs=[];isAdmin=false;
+    if(user){
+      try{isAdmin=(await getIdTokenResult(user)).claims.admin===true}
+      catch{notice("تعذر التحقق من صلاحية الحساب.")}
+    }
+    renderLock();$("al").hidden=isAdmin;$("ad").hidden=!isAdmin;
+    if(location.hash==="#admin")$("adm").hidden=false;
+    adminButton();
+    if(isAdmin){
+      unsubs.push(onSnapshot(query(collection(db,"visits"),orderBy("time","desc"),limit(2000)),snap=>{
+        visits=snap.docs.map(d=>{const v=d.data();return{...v,time:v.time?.toMillis?.()||Date.now()}});
+        renderRows();
+      },()=>{$("as").textContent="تعذر تحميل بيانات الزيارات؛ راجع قواعد Firestore."}));
+      unsubs.push(onSnapshot(collection(db,"users"),snap=>{
+        users={};snap.docs.forEach(d=>users[d.id]=d.data());renderRows();
+      },()=>{$("as").textContent="تعذر تحميل بيانات المستخدمين؛ راجع قواعد Firestore."}));
+    }
+    if(user&&isPhoneEmail(user))await recordVisit(user);
+    else if(!user){recordedUid=null;recordingUid=null;$("gate").hidden=false}
+  });
+  async function recordVisit(user){
+    if(recordedUid===user.uid||recordingUid===user.uid)return;
+    recordingUid=user.uid;
+    $("gate").hidden=true;
+    try{
+      const snap=await getDoc(doc(db,"users",user.uid)),profile=snap.data();
+      if(!profile){recordingUid=null;await signOut(auth);$("gate").hidden=false;return}
+      await addDoc(collection(db,"visits"),{uid:user.uid,name:profile.name||"",...visitInfo,time:serverTimestamp()});
+      recordedUid=user.uid;
+    }catch{notice("تعذر حفظ الزيارة. راجع قواعد Firestore واتصال الإنترنت.")}
+    finally{recordingUid=null}
+  }
+  const errorMessage=e=>({
+    "auth/email-already-in-use":"الرقم ده مسجّل قبل كده، اختار «عندي حساب».",
+    "auth/invalid-credential":"رقم الموبايل أو كلمة المرور غير صحيحة.",
+    "auth/weak-password":"كلمة المرور لازم تكون ٦ أحرف على الأقل.",
+    "auth/too-many-requests":"محاولات كتير؛ جرّب بعد شوية."
+  }[e.code]||"حصل خطأ؛ تحقق من البيانات وحاول مرة أخرى.");
+  const phonePattern=/^01[0125]\d{8}$/;
+  $("t1").addEventListener("click",()=>{$("rg").hidden=false;$("lg").hidden=true;$("gerr").textContent=""});
+  $("t2").addEventListener("click",()=>{$("rg").hidden=true;$("lg").hidden=false;$("gerr").textContent=""});
+  $("gb").addEventListener("click",async()=>{
+    if(busy)return;
+    const name=$("gn").value.trim().replace(/\s+/g," "),phone=$("gp").value.trim(),track=$("gt").value,subject=$("gsub").value.trim(),password=$("gpw").value;
+    if(name.split(" ").filter(Boolean).length<3){$("gerr").textContent="اكتب الاسم ثلاثي.";return}
+    if(!phonePattern.test(phone)){$("gerr").textContent="رقم الموبايل لازم يكون ١١ رقم ويبدأ بـ 01.";return}
+    if(!track){$("gerr").textContent="اختار المسار.";return}
+    if(!subject){$("gerr").textContent="اكتب المادة التخصصية.";return}
+    if(password.length<6){$("gerr").textContent="كلمة المرور لازم تكون ٦ أحرف على الأقل.";return}
+    if(password!==$("gpw2").value){$("gerr").textContent="كلمتا المرور غير متطابقتين.";return}
+    busy=true;$("gb").disabled=true;$("gerr").textContent="";
+    try{
+      const credential=await createUserWithEmailAndPassword(auth,phone+domain,password);
+      await setDoc(doc(db,"users",credential.user.uid),{name,phone,track,subject,createdAt:serverTimestamp()});
+      await recordVisit(credential.user);
+    }catch(e){$("gerr").textContent=errorMessage(e)}
+    finally{busy=false;$("gb").disabled=false}
+  });
+  $("lb").addEventListener("click",async()=>{
+    const phone=$("lp").value.trim();
+    if(!phonePattern.test(phone)){$("gerr").textContent="رقم الموبايل لازم يكون ١١ رقم ويبدأ بـ 01.";return}
+    $("gerr").textContent="";
+    try{await signInWithEmailAndPassword(auth,phone+domain,$("lpw").value)}
+    catch(e){$("gerr").textContent=errorMessage(e)}
+  });
+ }catch{
+   notice("تعذر تحميل Firebase. تحقق من اتصال الإنترنت وإعدادات الموقع.");
+ }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() && request.auth.token.admin == true;
+    }
+
+    match /settings/access {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['open'])
+        && request.resource.data.open is bool;
+      allow delete: if false;
+    }
+
+    match /users/{uid} {
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly([
+          'name', 'phone', 'track', 'subject', 'createdAt'
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.phone is string
+        && request.resource.data.phone.matches('^01[0125][0-9]{8}$')
+        && request.resource.data.track is string
+        && request.resource.data.track.size() <= 80
+        && request.resource.data.subject is string
+        && request.resource.data.subject.size() <= 40
+        && request.resource.data.createdAt == request.time;
+      allow get: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow update, delete: if isAdmin();
+    }
+
+    match /visits/{visitId} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly([
+          'uid', 'name', 'device', 'browser', 'referrer', 'time'
+        ])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.name
+          == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.name
+        && request.resource.data.device in ['موبايل', 'كمبيوتر']
+        && request.resource.data.browser is string
+        && request.resource.data.browser.size() <= 20
+        && request.resource.data.referrer is string
+        && request.resource.data.referrer.size() <= 255
+        && request.resource.data.time == request.time;
+      allow read: if isAdmin();
+      allow update, delete: if isAdmin();
+    }
+  }
+}
